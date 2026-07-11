@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "Daily Word Search"
+version = "1.0.0"
+id = "artifacts/wordsearch"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23498
+
+[services.development]
+run = "pnpm --filter @workspace/wordsearch run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/wordsearch", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/wordsearch/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23498"
+BASE_PATH = "/"
