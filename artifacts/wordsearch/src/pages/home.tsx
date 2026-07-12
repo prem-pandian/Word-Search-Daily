@@ -241,7 +241,7 @@ export default function Home() {
       </div>
 
       {/* Rules box */}
-      <div className="w-full max-w-4xl mt-12 mb-4">
+      <div className="w-full max-w-4xl mt-12">
         <div className="border border-border rounded-sm px-5 py-4 text-xs text-muted-foreground leading-relaxed">
           <span className="uppercase tracking-widest text-foreground font-bold mr-3">How to play</span>
           Click and drag across letters in a straight line — horizontal, vertical, or diagonal — to select a word.
@@ -251,6 +251,17 @@ export default function Home() {
           A new theme drops every day at midnight.
         </div>
       </div>
+
+      {/* Footer */}
+      <footer className="w-full max-w-4xl mt-6 mb-8 flex flex-col gap-1 items-center text-center">
+        <p className="text-[10px] text-muted-foreground">
+          © {new Date().getFullYear()} Prem Pandian. All rights reserved. Designed in Mountain View, California.
+        </p>
+        <p className="text-[10px] text-muted-foreground">
+          Wordsearch Daily is provided for entertainment only. Content may contain errors.{' '}
+          <a href="/legal" className="underline hover:text-foreground transition-colors">Disclaimers &amp; Legal</a>
+        </p>
+      </footer>
 
       <CompletionModal
         show={isComplete}
