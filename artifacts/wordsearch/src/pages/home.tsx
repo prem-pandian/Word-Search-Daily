@@ -15,8 +15,28 @@ function getLocalDateString() {
   return `${year}-${month}-${day}`;
 }
 
-function dateDiffDays(a: string, b: string) {
-  return Math.round((new Date(a).getTime() - new Date(b).getTime()) / 86400000);
+// Subtract one calendar day from a YYYY-MM-DD string (UTC-safe)
+function prevDay(dateStr: string): string {
+  const d = new Date(dateStr + 'T00:00:00Z');
+  d.setUTCDate(d.getUTCDate() - 1);
+  return d.toISOString().slice(0, 10);
+}
+
+// Compute streak from the history array.
+// A streak is the number of consecutive calendar days (ending today or yesterday)
+// that appear in history. Today not yet completed still keeps the streak live.
+function computeStreak(history: GameResult[], today: string): number {
+  if (history.length === 0) return 0;
+  const dates = new Set(history.map(h => h.date));
+  // Start from today if completed, else try yesterday (streak still live)
+  let cursor = dates.has(today) ? today : prevDay(today);
+  if (!dates.has(cursor)) return 0;
+  let count = 0;
+  while (dates.has(cursor)) {
+    count++;
+    cursor = prevDay(cursor);
+  }
+  return count;
 }
 
 export interface FoundWordData {
@@ -26,10 +46,19 @@ export interface FoundWordData {
   score: number;
 }
 
+export interface GameResult {
+  date: string;       // YYYY-MM-DD
+  score: number;
+  time: number;       // seconds
+  theme: string;
+  hintsUsed: number;
+  dayNumber: number;
+}
+
 const MAX_HINTS = 3;
 const HINT_COST = 50;
 const TIME_BONUS_MAX = 500;
-const TIME_BONUS_DECAY = 2; // lose 1 point every N seconds
+const TIME_BONUS_DECAY = 2;
 
 function wordScore(word: string) {
   return word.length * 10;
@@ -38,6 +67,26 @@ function wordScore(word: string) {
 function timeBonus(seconds: number) {
   return Math.max(0, TIME_BONUS_MAX - Math.floor(seconds / TIME_BONUS_DECAY));
 }
+
+// ── localStorage helpers ──────────────────────────────────────────────────────
+function loadHistory(): GameResult[] {
+  try {
+    return JSON.parse(localStorage.getItem('ws_history') || '[]');
+  } catch {
+    return [];
+  }
+}
+
+function saveHistory(history: GameResult[]) {
+  localStorage.setItem('ws_history', JSON.stringify(history));
+}
+
+// Upsert a result for today (replace if already exists, append otherwise)
+function upsertResult(history: GameResult[], result: GameResult): GameResult[] {
+  const filtered = history.filter(h => h.date !== result.date);
+  return [...filtered, result];
+}
+// ─────────────────────────────────────────────────────────────────────────────
 
 export default function Home() {
   const [dateStr] = useState(getLocalDateString);
@@ -51,17 +100,25 @@ export default function Home() {
   const [hintsUsed, setHintsUsed] = useState(0);
   const [hintCell, setHintCell] = useState<Point | null>(null);
   const [finalScore, setFinalScore] = useState(0);
-  const [streak, setStreak] = useState(1);
+  const [history, setHistory] = useState<GameResult[]>([]);
 
-  // Load state from localStorage
+  // Derived from history — always recomputed, never stored separately
+  const streak = computeStreak(history, dateStr);
+
+  // Load persisted state on mount
   useEffect(() => {
+    const hist = loadHistory();
+    setHistory(hist);
+
     const savedDate = localStorage.getItem('ws_date');
     if (savedDate === dateStr) {
-      const savedWords = JSON.parse(localStorage.getItem('ws_found') || '{}');
+      const savedWords: Record<string, FoundWordData> =
+        JSON.parse(localStorage.getItem('ws_found') || '{}');
       const savedTime = parseInt(localStorage.getItem('ws_time') || '0', 10);
       const savedComplete = localStorage.getItem('ws_complete') === 'true';
       const savedHints = parseInt(localStorage.getItem('ws_hints') || '0', 10);
       const savedScore = parseInt(localStorage.getItem('ws_score') || '0', 10);
+
       setFoundWords(savedWords);
       setTimeElapsed(savedTime);
       setIsComplete(savedComplete);
@@ -70,20 +127,10 @@ export default function Home() {
       setIsPlaying(!savedComplete && Object.keys(savedWords).length > 0);
     }
 
-    // Compute streak
-    const lastCompleted = localStorage.getItem('ws_last_completed');
-    const storedStreak = parseInt(localStorage.getItem('ws_streak') || '1', 10);
-    if (lastCompleted) {
-      const diff = dateDiffDays(dateStr, lastCompleted);
-      if (diff === 0) setStreak(storedStreak); // today already counted
-      else if (diff === 1) setStreak(storedStreak); // yesterday completed, streak still live
-      else setStreak(1); // broke streak
-    }
-
     setIsLoaded(true);
   }, [dateStr]);
 
-  // Persist state
+  // Persist in-progress game state (NOT streak — that lives in ws_history)
   useEffect(() => {
     if (!isLoaded) return;
     localStorage.setItem('ws_date', dateStr);
@@ -134,28 +181,29 @@ export default function Home() {
         const bonus = timeBonus(timeElapsed);
         const hintPenalty = hintsUsed * HINT_COST;
         const total = Math.max(0, wordTotal + bonus - hintPenalty);
+
         setFinalScore(total);
         setIsComplete(true);
         setIsPlaying(false);
 
-        // Update streak
-        const lastCompleted = localStorage.getItem('ws_last_completed');
-        const storedStreak = parseInt(localStorage.getItem('ws_streak') || '1', 10);
-        let newStreak = 1;
-        if (lastCompleted) {
-          const diff = dateDiffDays(dateStr, lastCompleted);
-          if (diff === 1) newStreak = storedStreak + 1;
-          else if (diff === 0) newStreak = storedStreak;
-          else newStreak = 1;
-        }
-        setStreak(newStreak);
-        localStorage.setItem('ws_last_completed', dateStr);
-        localStorage.setItem('ws_streak', newStreak.toString());
+        // Persist result into history — this is the single source of truth for streak
+        const result: GameResult = {
+          date: dateStr,
+          score: total,
+          time: timeElapsed,
+          theme: puzzle.theme,
+          hintsUsed,
+          dayNumber: puzzle.dayNumber,
+        };
+        setHistory(prev => {
+          const updated = upsertResult(prev, result);
+          saveHistory(updated);
+          return updated;
+        });
       }
     }
   }, [foundWords, isComplete, puzzle, timeElapsed, hintsUsed, dateStr, handleStartInteraction]);
 
-  // Hint: flash start cell of a random unfound word
   const handleHint = useCallback(() => {
     if (hintsUsed >= MAX_HINTS || isComplete) return;
     const unfound = puzzle.words.filter(w => !foundWords[w]);
@@ -173,6 +221,11 @@ export default function Home() {
 
   const wordsFoundCount = Object.keys(foundWords).length;
   const scoreRunning = Object.values(foundWords).reduce((s, w) => s + w.score, 0);
+
+  // Last 3 completed games for the modal, most recent first
+  const recentResults = [...history]
+    .sort((a, b) => (a.date < b.date ? 1 : -1))
+    .slice(0, 3);
 
   return (
     <div className="min-h-[100dvh] w-full flex flex-col items-center bg-background text-foreground py-8 px-4 font-mono sm:py-12">
@@ -271,6 +324,7 @@ export default function Home() {
         score={finalScore}
         hintsUsed={hintsUsed}
         streak={streak}
+        recentResults={recentResults}
       />
     </div>
   );

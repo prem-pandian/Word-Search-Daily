@@ -2,6 +2,7 @@ import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Share2, Check, Flame, Lightbulb } from 'lucide-react';
 import { formatTime } from './Timer';
+import { GameResult } from '../pages/home';
 
 interface CompletionModalProps {
   show: boolean;
@@ -11,10 +12,11 @@ interface CompletionModalProps {
   score: number;
   hintsUsed: number;
   streak: number;
+  recentResults: GameResult[];   // most-recent first, up to 3
 }
 
 export function CompletionModal({
-  show, time, dayNumber, theme, score, hintsUsed, streak,
+  show, time, dayNumber, theme, score, hintsUsed, streak, recentResults,
 }: CompletionModalProps) {
   const [copied, setCopied] = React.useState(false);
 
@@ -22,8 +24,9 @@ export function CompletionModal({
     `Wordsearch #${dayNumber} — ${theme}`,
     `🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩`,
     `${formatTime(time)} · ${score} pts${hintsUsed > 0 ? ` · ${hintsUsed} hint${hintsUsed > 1 ? 's' : ''}` : ''}`,
+    streak > 1 ? `🔥 ${streak}-day streak` : '',
     `wordsearch.daily`,
-  ].join('\n');
+  ].filter(Boolean).join('\n');
 
   const handleShare = async () => {
     if (navigator.share) {
@@ -44,6 +47,9 @@ export function CompletionModal({
     return 'Complete';
   };
 
+  // Previous results = all except today's entry (which is recentResults[0])
+  const previousResults = recentResults.slice(1);
+
   return (
     <AnimatePresence>
       {show && (
@@ -57,8 +63,9 @@ export function CompletionModal({
             initial={{ opacity: 0, y: 24, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ delay: 0.5, type: 'spring', stiffness: 280, damping: 24 }}
-            className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-[90%] max-w-sm bg-card border border-border shadow-xl rounded-sm p-6 flex flex-col items-center text-center"
+            className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-[90%] max-w-sm bg-card border border-border shadow-xl rounded-sm p-6 flex flex-col items-center text-center overflow-y-auto max-h-[90vh]"
           >
+            {/* Rating */}
             <div className="text-xs tracking-widest text-muted-foreground uppercase mb-3">
               {getRating(score)}
             </div>
@@ -69,7 +76,7 @@ export function CompletionModal({
             </p>
 
             {/* Stats row */}
-            <div className="w-full grid grid-cols-3 gap-2 mb-6">
+            <div className="w-full grid grid-cols-3 gap-2 mb-4">
               <div className="flex flex-col items-center border border-border rounded-sm py-3 px-2">
                 <span className="text-lg font-bold">{formatTime(time)}</span>
                 <span className="text-[10px] text-muted-foreground uppercase tracking-wider mt-0.5">Time</span>
@@ -91,6 +98,32 @@ export function CompletionModal({
               <div className="flex items-center gap-1.5 text-xs text-muted-foreground mb-4">
                 <Lightbulb className="w-3.5 h-3.5" />
                 {hintsUsed} hint{hintsUsed > 1 ? 's' : ''} used (−{hintsUsed * 50} pts)
+              </div>
+            )}
+
+            {/* Previous results */}
+            {previousResults.length > 0 && (
+              <div className="w-full mb-5">
+                <p className="text-[10px] uppercase tracking-widest text-muted-foreground mb-2 text-left">
+                  Recent
+                </p>
+                <div className="flex flex-col gap-1.5 w-full">
+                  {previousResults.map((r) => (
+                    <div
+                      key={r.date}
+                      className="flex items-center justify-between text-xs border border-border/50 rounded-sm px-3 py-2"
+                    >
+                      <div className="flex flex-col items-start gap-0.5">
+                        <span className="text-muted-foreground font-medium">{r.theme}</span>
+                        <span className="text-[10px] text-muted-foreground/60">#{r.dayNumber} · {r.date}</span>
+                      </div>
+                      <div className="flex flex-col items-end gap-0.5 shrink-0 ml-3">
+                        <span className="font-bold">{r.score} pts</span>
+                        <span className="text-[10px] text-muted-foreground">{formatTime(r.time)}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </div>
             )}
 
