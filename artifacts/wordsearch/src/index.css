@@ -57,20 +57,20 @@
   --color-sidebar-accent-border: var(--sidebar-accent-border);
   --color-sidebar-ring: hsl(var(--sidebar-ring));
 
-  --color-word-1: hsl(var(--word-1));
-  --color-word-2: hsl(var(--word-2));
-  --color-word-3: hsl(var(--word-3));
-  --color-word-4: hsl(var(--word-4));
-  --color-word-5: hsl(var(--word-5));
-  --color-word-6: hsl(var(--word-6));
-  --color-word-7: hsl(var(--word-7));
-  --color-word-8: hsl(var(--word-8));
-  --color-word-9: hsl(var(--word-9));
+  --color-word-1:  hsl(var(--word-1));
+  --color-word-2:  hsl(var(--word-2));
+  --color-word-3:  hsl(var(--word-3));
+  --color-word-4:  hsl(var(--word-4));
+  --color-word-5:  hsl(var(--word-5));
+  --color-word-6:  hsl(var(--word-6));
+  --color-word-7:  hsl(var(--word-7));
+  --color-word-8:  hsl(var(--word-8));
+  --color-word-9:  hsl(var(--word-9));
   --color-word-10: hsl(var(--word-10));
 
-  --font-sans: var(--app-font-sans);
+  --font-sans:  var(--app-font-sans);
   --font-serif: var(--app-font-serif);
-  --font-mono: var(--app-font-mono);
+  --font-mono:  var(--app-font-mono);
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -78,159 +78,183 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-/* LIGHT MODE */
+/* ── LIGHT MODE ─────────────────────────────────────────────────────────────── */
 :root {
-  --background: 40 20% 95%; /* #f5f3f0 */
-  --foreground: 30 10% 20%; /* #363330 */
-  --border: 30 10% 80%; /* #ccc8c3 */
-  
-  --card: 40 20% 98%; 
-  --card-foreground: 30 10% 20%;
-  --card-border: 30 10% 80%;
+  --background:          38 22% 94%;   /* warm parchment */
+  --foreground:          28 14% 18%;
+  --border:              30 12% 78%;
 
-  --popover: 40 20% 98%;
-  --popover-foreground: 30 10% 20%;
-  --popover-border: 30 10% 80%;
+  --card:                38 22% 97%;
+  --card-foreground:     28 14% 18%;
+  --card-border:         30 12% 78%;
 
-  --primary: 30 10% 20%;
-  --primary-foreground: 40 20% 95%;
+  --popover:             38 22% 97%;
+  --popover-foreground:  28 14% 18%;
+  --popover-border:      30 12% 78%;
 
-  --secondary: 40 10% 85%;
-  --secondary-foreground: 30 10% 20%;
+  --primary:             28 14% 18%;
+  --primary-foreground:  38 22% 94%;
 
-  --muted: 40 10% 85%;
-  --muted-foreground: 30 10% 40%;
+  --secondary:           38 14% 84%;
+  --secondary-foreground:28 14% 18%;
 
-  --accent: 30 10% 80%;
-  --accent-foreground: 30 10% 20%;
+  --muted:               38 14% 84%;
+  --muted-foreground:    28 10% 42%;
 
-  --destructive: 0 70% 50%;
+  --accent:              30 12% 78%;
+  --accent-foreground:   28 14% 18%;
+
+  --destructive:         4 72% 52%;
   --destructive-foreground: 0 0% 100%;
 
-  --input: 30 10% 80%;
-  --ring: 30 10% 20%;
-  
-  --chart-1: 15 80% 65%;
-  --chart-2: 40 80% 60%;
+  --input:               30 12% 78%;
+  --ring:                28 14% 18%;
+
+  --chart-1:  15 80% 65%;
+  --chart-2:  40 80% 60%;
   --chart-3: 180 40% 50%;
   --chart-4: 280 40% 60%;
   --chart-5: 340 60% 65%;
 
-  --sidebar: 40 20% 92%;
-  --sidebar-foreground: 30 10% 20%;
-  --sidebar-border: 30 10% 80%;
-  --sidebar-primary: 30 10% 20%;
-  --sidebar-primary-foreground: 40 20% 95%;
-  --sidebar-accent: 40 10% 85%;
-  --sidebar-accent-foreground: 30 10% 20%;
-  --sidebar-ring: 30 10% 20%;
+  --sidebar:             38 22% 91%;
+  --sidebar-foreground:  28 14% 18%;
+  --sidebar-border:      30 12% 78%;
+  --sidebar-primary:     28 14% 18%;
+  --sidebar-primary-foreground: 38 22% 94%;
+  --sidebar-accent:      38 14% 84%;
+  --sidebar-accent-foreground:  28 14% 18%;
+  --sidebar-ring:        28 14% 18%;
 
-  /* Found words highlight colors - muted pastels */
-  --word-1: 10 70% 75%;
-  --word-2: 35 80% 70%;
-  --word-3: 60 60% 65%;
-  --word-4: 100 50% 75%;
-  --word-5: 150 50% 70%;
-  --word-6: 190 60% 75%;
-  --word-7: 220 70% 80%;
-  --word-8: 260 50% 80%;
-  --word-9: 300 50% 80%;
-  --word-10: 340 60% 80%;
+  /* Word highlight palette — vivid but not garish */
+  --word-1:   8  80% 62%;  /* terracotta  */
+  --word-2:  38  85% 58%;  /* amber       */
+  --word-3:  72  60% 50%;  /* chartreuse  */
+  --word-4: 140  55% 52%;  /* sage green  */
+  --word-5: 175  55% 48%;  /* teal        */
+  --word-6: 205  70% 60%;  /* sky blue    */
+  --word-7: 235  65% 68%;  /* periwinkle  */
+  --word-8: 270  55% 65%;  /* lavender    */
+  --word-9: 310  55% 60%;  /* mauve       */
+  --word-10:345  65% 62%;  /* rose        */
 
-  --app-font-sans: 'Space Mono', monospace;
+  --app-font-sans:  'Space Mono', monospace;
   --app-font-serif: Georgia, serif;
-  --app-font-mono: 'Space Mono', monospace;
+  --app-font-mono:  'Space Mono', monospace;
   --radius: 0.2rem;
 }
 
+/* ── DARK MODE ──────────────────────────────────────────────────────────────── */
 .dark {
-  --background: 30 10% 10%; /* #1c1a19 */
-  --foreground: 40 20% 90%; /* #ebe8e4 */
-  --border: 30 10% 25%; /* #423e3b */
-  
-  --card: 30 10% 13%; 
-  --card-foreground: 40 20% 90%;
-  --card-border: 30 10% 25%;
+  --background:          28 12%  9%;   /* near-black warm */
+  --foreground:          38 18% 88%;
+  --border:              28 10% 22%;
 
-  --popover: 30 10% 13%;
-  --popover-foreground: 40 20% 90%;
-  --popover-border: 30 10% 25%;
+  --card:                28 12% 12%;
+  --card-foreground:     38 18% 88%;
+  --card-border:         28 10% 22%;
 
-  --primary: 40 20% 90%;
-  --primary-foreground: 30 10% 10%;
+  --popover:             28 12% 12%;
+  --popover-foreground:  38 18% 88%;
+  --popover-border:      28 10% 22%;
 
-  --secondary: 30 10% 25%;
-  --secondary-foreground: 40 20% 90%;
+  --primary:             38 18% 88%;
+  --primary-foreground:  28 12%  9%;
 
-  --muted: 30 10% 20%;
-  --muted-foreground: 40 10% 60%;
+  --secondary:           28 10% 22%;
+  --secondary-foreground:38 18% 88%;
 
-  --accent: 30 10% 25%;
-  --accent-foreground: 40 20% 90%;
+  --muted:               28 10% 18%;
+  --muted-foreground:    38  8% 58%;
 
-  --destructive: 0 60% 40%;
+  --accent:              28 10% 22%;
+  --accent-foreground:   38 18% 88%;
+
+  --destructive:         4 60% 40%;
   --destructive-foreground: 0 0% 100%;
 
-  --input: 30 10% 25%;
-  --ring: 40 20% 90%;
-  
-  --chart-1: 15 60% 50%;
-  --chart-2: 40 60% 45%;
+  --input:               28 10% 22%;
+  --ring:                38 18% 88%;
+
+  --chart-1:  15 60% 50%;
+  --chart-2:  40 60% 45%;
   --chart-3: 180 30% 40%;
   --chart-4: 280 30% 50%;
   --chart-5: 340 50% 55%;
 
-  --sidebar: 30 10% 13%;
-  --sidebar-foreground: 40 20% 90%;
-  --sidebar-border: 30 10% 25%;
-  --sidebar-primary: 40 20% 90%;
-  --sidebar-primary-foreground: 30 10% 10%;
-  --sidebar-accent: 30 10% 25%;
-  --sidebar-accent-foreground: 40 20% 90%;
-  --sidebar-ring: 40 20% 90%;
+  --sidebar:             28 12% 12%;
+  --sidebar-foreground:  38 18% 88%;
+  --sidebar-border:      28 10% 22%;
+  --sidebar-primary:     38 18% 88%;
+  --sidebar-primary-foreground: 28 12%  9%;
+  --sidebar-accent:      28 10% 22%;
+  --sidebar-accent-foreground:  38 18% 88%;
+  --sidebar-ring:        38 18% 88%;
 
-  /* Found words highlight colors - muted deep tones */
-  --word-1: 10 50% 40%;
-  --word-2: 35 60% 35%;
-  --word-3: 60 50% 30%;
-  --word-4: 100 40% 35%;
-  --word-5: 150 40% 35%;
-  --word-6: 190 50% 40%;
-  --word-7: 220 50% 45%;
-  --word-8: 260 40% 45%;
-  --word-9: 300 40% 45%;
-  --word-10: 340 50% 45%;
+  /* Dark mode word colors — richer, slightly lighter */
+  --word-1:   8  65% 55%;
+  --word-2:  38  70% 52%;
+  --word-3:  72  55% 46%;
+  --word-4: 140  50% 48%;
+  --word-5: 175  52% 46%;
+  --word-6: 205  60% 55%;
+  --word-7: 235  58% 62%;
+  --word-8: 270  48% 58%;
+  --word-9: 310  50% 55%;
+  --word-10:345  60% 56%;
 }
 
 @layer base {
-  * {
-    @apply border-border;
-  }
+  * { @apply border-border; }
 
   body {
-    @apply font-mono antialiased bg-background text-foreground selection:bg-foreground selection:text-background;
+    @apply font-mono antialiased bg-background text-foreground
+           selection:bg-foreground selection:text-background;
   }
 }
 
-/* Custom word search selections */
-.word-found-1 { color: hsl(var(--word-1)); }
-.word-found-2 { color: hsl(var(--word-2)); }
-.word-found-3 { color: hsl(var(--word-3)); }
-.word-found-4 { color: hsl(var(--word-4)); }
-.word-found-5 { color: hsl(var(--word-5)); }
-.word-found-6 { color: hsl(var(--word-6)); }
-.word-found-7 { color: hsl(var(--word-7)); }
-.word-found-8 { color: hsl(var(--word-8)); }
-.word-found-9 { color: hsl(var(--word-9)); }
+/* ── Word-colour utilities ───────────────────────────────────────────────────── */
+.word-found-1  { color: hsl(var(--word-1));  }
+.word-found-2  { color: hsl(var(--word-2));  }
+.word-found-3  { color: hsl(var(--word-3));  }
+.word-found-4  { color: hsl(var(--word-4));  }
+.word-found-5  { color: hsl(var(--word-5));  }
+.word-found-6  { color: hsl(var(--word-6));  }
+.word-found-7  { color: hsl(var(--word-7));  }
+.word-found-8  { color: hsl(var(--word-8));  }
+.word-found-9  { color: hsl(var(--word-9));  }
 .word-found-10 { color: hsl(var(--word-10)); }
 
-.word-bg-1 { stroke: hsl(var(--word-1)); }
-.word-bg-2 { stroke: hsl(var(--word-2)); }
-.word-bg-3 { stroke: hsl(var(--word-3)); }
-.word-bg-4 { stroke: hsl(var(--word-4)); }
-.word-bg-5 { stroke: hsl(var(--word-5)); }
-.word-bg-6 { stroke: hsl(var(--word-6)); }
-.word-bg-7 { stroke: hsl(var(--word-7)); }
-.word-bg-8 { stroke: hsl(var(--word-8)); }
-.word-bg-9 { stroke: hsl(var(--word-9)); }
+.word-bg-1  { stroke: hsl(var(--word-1));  }
+.word-bg-2  { stroke: hsl(var(--word-2));  }
+.word-bg-3  { stroke: hsl(var(--word-3));  }
+.word-bg-4  { stroke: hsl(var(--word-4));  }
+.word-bg-5  { stroke: hsl(var(--word-5));  }
+.word-bg-6  { stroke: hsl(var(--word-6));  }
+.word-bg-7  { stroke: hsl(var(--word-7));  }
+.word-bg-8  { stroke: hsl(var(--word-8));  }
+.word-bg-9  { stroke: hsl(var(--word-9));  }
 .word-bg-10 { stroke: hsl(var(--word-10)); }
+
+/* ── Grid cell hover glow ───────────────────────────────────────────────────── */
+.grid-cell-hover {
+  transition: background-color 80ms ease;
+}
+.grid-cell-hover:hover {
+  background-color: hsl(var(--foreground) / 0.06);
+  border-radius: 50%;
+}
+
+/* ── Subtle page texture ────────────────────────────────────────────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% -10%, hsl(38 40% 90% / 0.4) 0%, transparent 70%);
+}
+.dark body::before {
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% -10%, hsl(28 20% 20% / 0.5) 0%, transparent 70%);
+}
